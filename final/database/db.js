@@ -1,10 +1,7 @@
-const { Pool } = require("pg");
+const express = require("express");
+const cookieParser = require("cookie-parser");
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false
-  }
-});
+const app = express();
 
-module.exports = pool;
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
