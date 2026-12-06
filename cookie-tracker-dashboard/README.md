@@ -2,9 +2,9 @@
 
 🎥 **Video Walkthrough:** [Insert Video Link Here]
 
-🌐 **GitHub Repository:** [Insert GitHub Repository Link Here]
+🌐 **GitHub Repository:** https://jailyna1.github.io/CIM-343/cookie-tracker-dashboard/README.md
 
-🌍 **Live Application:** [Insert Render Deployment Link Here]
+🌍 **Live Application:** https://study-tracker-ghwt.onrender.com/tracker/v2
 
 ---
 
@@ -42,15 +42,10 @@ FocusFlow provides a visual dashboard that transforms raw study data into easy-t
 
 ### Study Session Entry
 
-Users can record:
+Users can record the date, hours, and subject studied
 
-- Date
-- Hours Studied
-- Subject
 
 Example:
-
-```json
 {
   "date": "2026-11-10",
   "hours": 3,
