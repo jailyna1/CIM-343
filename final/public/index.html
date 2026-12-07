@@ -3,300 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soundtrack of the Semester — Fall 2026 Campus Audio Telemetry</title>
+  <title>Soundtrack of the Semester | Fall 2026 Vinyl Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
-  <script src="/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <div class="brand">
-        <span class="vinyl-disc" aria-hidden="true"></span>
+        <div class="vinyl-disc" aria-hidden="true">
+          <div class="vinyl-label"></div>
+        </div>
         <div>
+          <span class="eyebrow">FALL 2026 CAMPUS AUDIO ARCHIVE</span>
           <h1>Soundtrack of the Semester</h1>
-          <p class="subtitle"CAMPUS AUDIO TELEMETRY=</p>
         </div>
       </div>
 
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#telemetry">Telemetry</a>
-        <a href="#studio-deck">Log Track</a>
-        <a href="#live-wall">Live Wall</a>
-        <!-- <a
-          href="https://github.com/your-username/soundtrack-of-the-semester"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="repo-link"
-        >
-          GitHub Repo ↗
-        </a> -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#studio-section">Sonic Studio</a>
+        <a href="#analytics-section">Campus Telemetry</a>
+        <a href="#wall-section">Live Wall</a>
       </nav>
     </div>
+
+    <!-- User Session & Quick Login Bar -->
+    <section class="auth-bar" aria-label="Student Studio Login">
+      <div class="auth-inner">
+        <div id="logged-out-view" class="auth-controls">
+          <span class="auth-label">STUDIO PASS:</span>
+          <form id="login-form" class="login-form">
+            <select id="login-username" aria-label="Select Student Account">
+              <option value="jailyn.mathews">jailyn.mathews</option>
+              <option value="devon.brooks">devon.brooks</option>
+              <option value="sofia.reyes">sofia.reyes</option>
+              <option value="liam.oconnor">liam.oconnor</option>
+              <option value="priya.patel">priya.patel</option>
+            </select>
+            <input type="password" id="login-password" value="password123" placeholder="Password" aria-label="Password" required />
+            <button type="submit" class="btn btn-secondary">Sign In</button>
+          </form>
+          <span class="auth-hint">Demo pass: <code>password123</code></span>
+        </div>
+
+        <div id="logged-in-view" class="auth-controls hidden">
+          <span class="session-badge">
+            <span class="pulse-dot"></span>
+            Logged in as <strong id="current-user-name">Maya Lin</strong>
+          </span>
+          <div class="view-toggle">
+            <button type="button" id="btn-campus-view" class="pill-btn active">All Campus Data</button>
+            <button type="button" id="btn-my-data-view" class="pill-btn">My Personal Vault</button>
+            <button type="button" id="btn-logout" class="btn btn-ghost">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </header>
 
-  <main class="container main-grid">
-    <!-- TELEMETRY CHARTS SECTION -->
-    <section id="telemetry" class="telemetry-section" aria-labelledby="telemetry-heading">
-      <div class="section-header-row">
-        <div>
-          <span class="eyebrow">01 // SEMESTER ARC ANALYTICS</span>
-          <h2 id="telemetry-heading">Campus Mood &amp; Energy Telemetry</h2>
+  <main class="container">
+    <!-- SECTION 1: Interactive Studio & Sonic Persona Flip Card -->
+    <section id="studio-section" class="studio-grid" aria-labelledby="studio-heading">
+      <article class="panel form-panel">
+        <div class="panel-header">
+          <span class="vu-tag">WHAT ARE YOU LISTENING TO?</span>
+          <h2 id="studio-heading">Press a Track to Vinyl</h2>
+          <p class="panel-subtitle">Log what carried you through Fall 2026 to mint your Sonic Persona.</p>
         </div>
-        <div class="kpi-strip">
-          <div class="kpi-pill">
-            <span class="kpi-label">LOGGED TRACKS</span>
-            <strong id="kpi-total-tracks">--</strong>
+
+        <form id="track-form" class="track-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="songTitle">Song Title</label>
+              <input type="text" id="songTitle" name="songTitle" placeholder="e.g., Nights" required />
+            </div>
+            <div class="form-group">
+              <label for="artist">Artist</label>
+              <input type="text" id="artist" name="artist" placeholder="e.g., Frank Ocean" required />
+            </div>
           </div>
-          <div class="kpi-pill">
-            <span class="kpi-label">CLASS AVG ENERGY</span>
-            <strong id="kpi-avg-energy">-- / 10</strong>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="month">Semester Month</label>
+              <select id="month" name="month" required>
+                <option value="September">September (Syllabus Week)</option>
+                <option value="October">October (Midterm Season)</option>
+                <option value="November">November (Crunch Time)</option>
+                <option value="December" selected>December (Finals Week)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="moodTag">Dominant Mood</label>
+              <select id="moodTag" name="moodTag" required>
+                <option value="Hype">Hype</option>
+                <option value="Focus">Focus</option>
+                <option value="Nostalgia">Nostalgia</option>
+                <option value="Stress">Stress</option>
+                <option value="Ambient">Ambient</option>
+              </select>
+            </div>
           </div>
-          <div class="kpi-pill">
-            <span class="kpi-label">STORAGE</span>
-            <strong id="kpi-storage-mode">SYNCING</strong>
+
+          <div class="form-group">
+            <label for="activity">Campus Activity</label>
+            <select id="activity" name="activity" required>
+              <option value="Walking to Class">Walking to Class</option>
+              <option value="Late-Night Cramming">Late-Night Cramming</option>
+              <option value="Gym & Commute">Gym & Commute</option>
+              <option value="Coffee Shop Reset">Coffee Shop Reset</option>
+            </select>
           </div>
+
+          <div class="form-group slider-group">
+            <div class="slider-header">
+              <label for="energyLevel">Track Energy Level</label>
+              <span class="energy-readout"><span id="energy-display">7</span> / 10</span>
+            </div>
+            <input type="range" id="energyLevel" name="energyLevel" min="1" max="10" value="7" />
+            <div class="slider-ticks">
+              <span>1 (Ambient Drift)</span>
+              <span>5 (Steady Groove)</span>
+              <span>10 (Full Overdrive)</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Mint Sonic Persona &amp; Submit Track
+          </button>
+          <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <!-- Animated 3D Flip Card for Sonic Persona -->
+      <article class="panel persona-panel">
+        <div class="panel-header">
+          <span class="vu-tag">ANALYZER</span>
+          <h2>Sonic Persona Readout</h2>
+          <p class="panel-subtitle">Submit a track to flip open your custom Fall '26 listener archetype.</p>
+        </div>
+
+        <div class="flip-scene">
+          <div id="persona-card" class="flip-card">
+            <!-- Front of Card (Standby Vinyl Sleeve) -->
+            <div class="flip-face flip-front">
+              <div class="sleeve-art">
+                <div class="vinyl-disc large spin-slow">
+                  <div class="vinyl-label">
+                    <span>SIDE A</span>
+                  </div>
+                </div>
+              </div>
+              <h3>Awaiting Needle Drop...</h3>
+              <p>Enter a song on the left console to decode your semester energy profile and compare against the campus average.</p>
+            </div>
+
+            <!-- Back of Card (Revealed Sonic Persona) -->
+            <div class="flip-face flip-back">
+              <span id="persona-badge" class="persona-badge">FINALS WEEK SURVIVOR</span>
+              <h3 id="persona-title" class="persona-title">The Finals Week Stoic</h3>
+              <p id="persona-track-meta" class="persona-meta">“Weightless” — Marconi Union (December)</p>
+              <p id="persona-desc" class="persona-desc">
+                Calm exterior, existential orchestral soundtrack, surviving purely on willpower.
+              </p>
+              <div class="comparison-box">
+                <span class="comp-label">CAMPUS BENCHMARK</span>
+                <strong id="persona-comparison" class="comp-stat">+1.4 above Fall '26 campus average</strong>
+              </div>
+              <button type="button" id="flip-reset-btn" class="btn btn-ghost btn-sm">Flip Sleeve</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 2: Data Visualizations -->
+    <section id="analytics-section" class="analytics-section" aria-labelledby="analytics-heading">
+      <div class="section-top">
+        <div>
+          <span class="vu-tag">NUMBERS IN ACTION</span>
+          <h2 id="analytics-heading">Semester Mood Trajectory &amp; Campus Fingerprint</h2>
+        </div>
+
+        <!-- Activity Filter Pills -->
+        <div class="filter-pills" role="group" aria-label="Filter charts by campus activity">
+          <button type="button" class="filter-pill active" data-activity="All Activities">All Activities</button>
+          <button type="button" class="filter-pill" data-activity="Late-Night Cramming">Late-Night Cramming</button>
+          <button type="button" class="filter-pill" data-activity="Walking to Class">Walking to Class</button>
         </div>
       </div>
 
       <div class="charts-grid">
-        <!-- Stacked Area Timeline -->
         <article class="panel chart-panel">
-          <div class="panel-header">
-            <div>
-              <h3>Mood Shift Timeline (Sept – Dec 2026)</h3>
-              <p class="panel-desc">Watch Syllabus Week hype give way to Finals Week ambient focus.</p>
-            </div>
-            <div class="filter-pills" role="group" aria-label="Filter timeline by activity">
-              <button type="button" class="pill-btn active" data-activity="ALL">All Activities</button>
-              <button type="button" class="pill-btn" data-activity="Late-Night Cramming">Late-Night Cramming</button>
-              <button type="button" class="pill-btn" data-activity="Walking to Class">Walking to Class</button>
-            </div>
+          <div class="chart-header">
+            <h3>Monthly Mood Shift (Sept – Dec 2026)</h3>
+            <span class="chart-caption">Stacked submission volume by emotional tag</span>
           </div>
-          <div class="canvas-wrapper">
+          <div class="chart-wrapper">
             <canvas id="timelineChart"></canvas>
           </div>
         </article>
 
-        <!-- Radial Radar Chart -->
         <article class="panel chart-panel">
-          <div class="panel-header">
-            <div>
-              <h3>Campus Mood Fingerprint</h3>
-              <p class="panel-desc">Collective 5-axis sonic balance across all student submissions.</p>
-            </div>
+          <div class="chart-header">
+            <h3>Collective Mood Fingerprint</h3>
+            <span class="chart-caption">5-axis campus sonic equilibrium</span>
           </div>
-          <div class="canvas-wrapper">
+          <div class="chart-wrapper">
             <canvas id="radarChart"></canvas>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- INTERACTIVE STUDIO DECK & SONIC PERSONA CARD -->
-    <section id="studio-deck" class="studio-section" aria-labelledby="studio-heading">
-      <div class="section-header-row">
+    <!-- SECTION 3: Live Listening Wall -->
+    <section id="wall-section" class="wall-section" aria-labelledby="wall-heading">
+      <div class="section-top">
         <div>
-          <span class="eyebrow">02 // INTERACTIVE MIXING DESK</span>
-          <h2 id="studio-heading">Press Your Track to the Semester Vinyl</h2>
+          <span class="vu-tag">LIVE FEED</span>
+          <h2 id="wall-heading">Live Listening Wall</h2>
         </div>
+        <span id="total-counter" class="total-counter">36 Tracks Archived</span>
       </div>
 
-      <div class="studio-grid">
-        <!-- Submission Form -->
-        <article class="panel form-panel">
-          <form id="track-form" novalidate>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="songTitle">Song Title</label>
-                <input
-                  type="text"
-                  id="songTitle"
-                  name="songTitle"
-                  placeholder="e.g., Everything In Its Right Place"
-                  maxlength="100"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="artist">Artist</label>
-                <input
-                  type="text"
-                  id="artist"
-                  name="artist"
-                  placeholder="e.g., Radiohead"
-                  maxlength="100"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="month">Semester Month</label>
-                <select id="month" name="month" required>
-                  <option value="September">September (Syllabus Week)</option>
-                  <option value="October">October (Midterms)</option>
-                  <option value="November" selected>November (Crunch Time)</option>
-                  <option value="December">December (Finals Week)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="activity">Listening Activity</label>
-                <select id="activity" name="activity" required>
-                  <option value="Walking to Class">Walking to Class</option>
-                  <option value="Late-Night Cramming">Late-Night Cramming</option>
-                  <option value="Gym / Pre-Game">Gym / Pre-Game</option>
-                  <option value="Coffee Shop">Coffee Shop</option>
-                  <option value="Commuting">Commuting</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <div class="slider-header">
-                <label for="energyLevel">Energy Level (BPM / Intensity)</label>
-                <output id="energyOutput" for="energyLevel" class="energy-readout">6 / 10</output>
-              </div>
-              <input
-                type="range"
-                id="energyLevel"
-                name="energyLevel"
-                min="1"
-                max="10"
-                value="6"
-              />
-              <div class="slider-ticks">
-                <span>1 · Ambient Drift</span>
-                <span>5 · Steady Groove</span>
-                <span>10 · Full Overdrive</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Dominant Mood Tag</label>
-              <div class="mood-radio-grid">
-                <label class="mood-option">
-                  <input type="radio" name="moodTag" value="Hype" />
-                  <span>⚡ Hype</span>
-                </label>
-                <label class="mood-option">
-                  <input type="radio" name="moodTag" value="Focused" checked />
-                  <span>🎯 Focused</span>
-                </label>
-                <label class="mood-option">
-                  <input type="radio" name="moodTag" value="Nostalgic" />
-                  <span>🍂 Nostalgic</span>
-                </label>
-                <label class="mood-option">
-                  <input type="radio" name="moodTag" value="Stressed" />
-                  <span>🔥 Stressed</span>
-                </label>
-                <label class="mood-option">
-                  <input type="radio" name="moodTag" value="Chill" />
-                  <span>🌊 Chill</span>
-                </label>
-              </div>
-            </div>
-
-            <div id="form-error" class="form-error" role="alert" hidden></div>
-
-            <button type="submit" id="submit-btn" class="btn-primary">
-              <span>SPIN &amp; MINT SONIC PERSONA</span>
-            </button>
-          </form>
-        </article>
-
-        <!-- 3D Animated Sonic Persona Flip Card -->
-        <article class="persona-stage" aria-live="polite">
-          <div id="persona-card" class="persona-card">
-            <!-- Front: Standby Vinyl Sleeve -->
-            <div class="persona-face persona-front">
-              <div class="sleeve-ring">
-                <div class="sleeve-label">
-                  <span>SIDE A</span>
-                  <strong>FALL '26</strong>
-                </div>
-              </div>
-              <h3>Awaiting Your Track</h3>
-              <p>
-                Log the song carrying you through this week to unlock your custom
-                <strong>Sonic Persona</strong> and compare your energy profile against the class average.
-              </p>
-              <span class="standby-tag">READY TO PRESS // 33⅓ RPM</span>
-            </div>
-
-            <!-- Back: Revealed Sonic Persona Readout -->
-            <div class="persona-face persona-back">
-              <div class="persona-top-bar">
-                <span id="persona-badge" class="persona-badge">SONIC ARCHETYPE</span>
-                <span id="persona-month-pill" class="month-pill">NOVEMBER</span>
-              </div>
-
-              <h3 id="persona-title" class="persona-title">The Midnight Lo-Fi Sprinter</h3>
-              <p id="persona-tagline" class="persona-tagline">
-                Translating 40-slide lecture decks into pure calm at 85 BPM.
-              </p>
-
-              <div class="pressed-track-box">
-                <span class="pressed-label">PRESSED TRACK</span>
-                <strong id="persona-song">Song — Artist</strong>
-              </div>
-
-              <div class="comparison-box">
-                <div class="comp-metric">
-                  <span>YOUR ENERGY</span>
-                  <strong id="comp-user-energy">6/10</strong>
-                </div>
-                <div class="comp-divider">VS</div>
-                <div class="comp-metric">
-                  <span>CLASS AVG</span>
-                  <strong id="comp-class-energy">5.8/10</strong>
-                </div>
-              </div>
-
-              <p id="comp-verdict" class="comp-verdict">
-                +0.2 above the Fall 2026 campus baseline.
-              </p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- LIVE LISTENING WALL SECTION -->
-    <section id="live-wall" class="wall-section" aria-labelledby="wall-heading">
-      <div class="section-header-row">
-        <div>
-          <span class="eyebrow">03 // LIVE STUDIO FEED</span>
-          <h2 id="wall-heading">Live Listening Wall (6 Most Recent Pressings)</h2>
-        </div>
-      </div>
-
-      <div id="listening-wall-grid" class="wall-grid">
-        <!-- Populated dynamically via public/app.js -->
+      <div id="live-wall-grid" class="wall-grid">
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>
-        <strong>Soundtrack of the Semester</strong> · Fall 2026 Audio Telemetry Console · Built with Node.js, Express &amp; Chart.js
-      </p>
-      <!-- <a
-        href="https://github.com/your-username/soundtrack-of-the-semester"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View Source on GitHub ↗
-      </a> -->
+    <div class="footer-inner">
+      <p>Soundtrack of the Semester - Fall 2026</p>
     </div>
   </footer>
+
+  <script src="/app.js"></script>
 </body>
 </html>
