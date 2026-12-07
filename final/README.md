@@ -6,6 +6,8 @@ This project is a data-driven application that reflects the music that students 
 This project not only keeps a record of the songs listened to over the past semester, but categorizes each song into a mood visualization application.
 
 ## Getting Started
+1. npm install
+2. node server.js
 
 ## Usage
 
