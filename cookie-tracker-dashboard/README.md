@@ -2,7 +2,7 @@
 
 🎥 **Video Walkthrough:** [Insert Video Link Here]
 
-🌐 **GitHub Repository:** https://jailyna1.github.io/CIM-343/cookie-tracker-dashboard/README.md
+🌐 **GitHub Repository:** https://github.com/jailyna1/CIM-343/blob/main/cookie-tracker-dashboard/README.md
 
 🌍 **Live Application:** https://study-tracker-ghwt.onrender.com/tracker/v2
 

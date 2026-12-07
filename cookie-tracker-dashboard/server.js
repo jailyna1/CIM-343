@@ -4,8 +4,10 @@ const cookieParser = require("cookie-parser");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
 
 // ==========================================
 // CONSTANTS & CONFIGURATION
@@ -73,7 +75,7 @@ app.get("/", (req, res) => {
 
 // ROUTE 1: STUDY TRACKER FORM
 app.get("/tracker/v1", (req, res) => {
-    res.sendFile(__dirname + "/public/tracker-v1.html");
+    res.sendFile(__dirname + "/public/main/tracker-v1.html");
 });
 
 // ROUTE 2: SAVE STUDY SESSION
@@ -137,257 +139,15 @@ app.get("/tracker/v1/dashboard", (req, res) => {
     const safeSubjects = safeJSON(subjects);
     const safeSubjectHours = safeJSON(hoursPerSubject);
 
-    res.send(`
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Study Tracker Dashboard</title>
-            <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
-            <style>
-                body {
-                    font-family: Arial, sans-serif;
-                    background: #f4f6fb;
-                    margin: 0;
-                    padding: 30px 20px;
-                }
-                .container {
-                    max-width: 1000px;
-                    margin: auto;
-                }
-                h1, h2 {
-                    color: #234e9b;
-                }
-                .panel {
-                    background: white;
-                    padding: 25px;
-                    margin-bottom: 25px;
-                    border-radius: 12px;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-                }
-                .chart-container {
-                    position: relative;
-                    width: 100%;
-                    height: 350px;
-                }
-                #p5-container {
-                    display: flex;
-                    justify-content: center;
-                    overflow: hidden;
-                }
-                canvas {
-                    max-width: 100%;
-                }
-                .actions {
-                    display: flex;
-                    gap: 15px;
-                    flex-wrap: wrap;
-                }
-                button, .back {
-                    padding: 12px 20px;
-                    border: none;
-                    border-radius: 6px;
-                    cursor: pointer;
-                    font-size: 15px;
-                    text-decoration: none;
-                    text-align: center;
-                }
-                .clear {
-                    background: #c0392b;
-                    color: white;
-                }
-                .back {
-                    background: #234e9b;
-                    color: white;
-                }
-                .empty {
-                    color: #777;
-                    text-align: center;
-                    padding: 40px 20px;
-                }
-            </style>
-        </head>
-        <body>
-            <div class="container">
-                <h1>Study Dashboard</h1>
-                <p>Visualize your study habits and progress.</p>
-
-                ${
-                    sessions.length === 0
-                        ? `<div class="panel empty">No study sessions logged yet. Add a session to see your charts!</div>`
-                        : `
-                        <div class="panel">
-                            <h2>Hours Studied Per Day</h2>
-                            <div class="chart-container">
-                                <canvas id="chart1"></canvas>
-                            </div>
-                        </div>
-
-                        <div class="panel">
-                            <h2>Study Time by Subject</h2>
-                            <div class="chart-container">
-                                <canvas id="chart2"></canvas>
-                            </div>
-                        </div>
-
-                        <div class="panel">
-                            <h2>Study Session Visualization</h2>
-                            <p>Each circle represents one study session (hover to inspect).</p>
-                            <div id="p5-container"></div>
-                        </div>
-                        `
-                }
-
-                <div class="panel">
-                    <div class="actions">
-                        <form
-                            action="/tracker/v1/dashboard/clear"
-                            method="POST"
-                            onsubmit="return confirm('Are you sure you want to clear all study data?');"
-                        >
-                            <button type="submit" class="clear">Clear All Data</button>
-                        </form>
-                        <a href="/tracker/v1" class="back">Back to Tracker</a>
-                    </div>
-                </div>
-            </div>
-
-            <script>
-                const sessions = ${safeSessions};
-                const dates = ${safeDates};
-                const dailyHours = ${safeDailyHours};
-                const subjects = ${safeSubjects};
-                const subjectHours = ${safeSubjectHours};
-
-                if (sessions.length > 0) {
-                    // CHART 1: BAR CHART
-                    new Chart(document.getElementById("chart1"), {
-                        type: "bar",
-                        data: {
-                            labels: dates,
-                            datasets: [{
-                                label: "Hours Studied",
-                                data: dailyHours,
-                                backgroundColor: "rgba(54, 116, 219, 0.7)",
-                                borderColor: "rgb(35, 78, 155)",
-                                borderWidth: 1
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            scales: {
-                                x: { title: { display: true, text: "Date" } },
-                                y: { beginAtZero: true, title: { display: true, text: "Hours" } }
-                            }
-                        }
-                    });
-
-                    // CHART 2: DOUGHNUT CHART
-                    new Chart(document.getElementById("chart2"), {
-                        type: "doughnut",
-                        data: {
-                            labels: subjects,
-                            datasets: [{
-                                label: "Total Hours",
-                                data: subjectHours,
-                                backgroundColor: [
-                                    "#3674DB", "#F39C12", "#27AE60", "#9B59B6",
-                                    "#E74C3C", "#1ABC9C", "#E84393", "#34495E"
-                                ],
-                                borderWidth: 2
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: { position: "bottom" },
-                                tooltip: {
-                                    callbacks: {
-                                        label: context => context.label + ": " + context.parsed + " hours"
-                                    }
-                                }
-                            }
-                        }
-                    });
-
-                    // P5.JS VISUALIZATION
-                    const sketch = function(p) {
-                        const circles = [];
-                        const canvasWidth = 800;
-                        const canvasHeight = 400;
-
-                        function subjectHue(subject) {
-                            let hash = 0;
-                            for (let i = 0; i < subject.length; i++) {
-                                hash = subject.charCodeAt(i) + ((hash << 5) - hash);
-                            }
-                            return Math.abs(hash) % 360;
-                        }
-
-                        p.setup = function() {
-                            p.createCanvas(canvasWidth, canvasHeight);
-                            p.colorMode(p.HSB, 360, 100, 100, 1);
-
-                            sessions.forEach(session => {
-                                const size = Math.min(110, Math.max(14, session.hours * 15));
-                                const radius = size / 2;
-
-                                circles.push({
-                                    x: p.random(radius + 8, canvasWidth - radius - 8),
-                                    y: p.random(radius + 8, canvasHeight - radius - 8),
-                                    size,
-                                    hue: subjectHue(session.subject),
-                                    subject: session.subject,
-                                    hours: session.hours,
-                                    date: session.date
-                                });
-                            });
-                        };
-
-                        p.draw = function() {
-                            p.background(228, 3, 98);
-                            let hovered = null;
-
-                            circles.forEach(c => {
-                                const isOver = p.dist(p.mouseX, p.mouseY, c.x, c.y) <= c.size / 2;
-                                if (isOver) hovered = c;
-
-                                p.fill(c.hue, 70, 80, isOver ? 0.95 : 0.75);
-                                p.stroke(c.hue, 80, 50, isOver ? 1 : 0.3);
-                                p.strokeWeight(isOver ? 2 : 1);
-                                p.circle(c.x, c.y, c.size);
-                            });
-
-                            if (hovered) {
-                                const label = hovered.subject + " (" + hovered.hours + "h - " + hovered.date + ")";
-                                p.textSize(13);
-                                const padding = 8;
-                                const boxW = p.textWidth(label) + padding * 2;
-                                const boxH = 26;
-                                const tipX = Math.min(Math.max(8, p.mouseX + 10), canvasWidth - boxW - 8);
-                                const tipY = Math.max(8, p.mouseY - boxH - 6);
-
-                                p.fill(220, 20, 20, 0.9);
-                                p.noStroke();
-                                p.rect(tipX, tipY, boxW, boxH, 5);
-
-                                p.fill(0, 0, 100);
-                                p.textAlign(p.LEFT, p.CENTER);
-                                p.text(label, tipX + padding, tipY + boxH / 2);
-                            }
-                        };
-                    };
-
-                    new p5(sketch, "p5-container");
-                }
-            </script>
-        </body>
-        </html>
-    `);
+    res.sendFile(__dirname + "/public/dashboard/tracker-v1.html", {
+        locals: {
+            sessions: safeSessions,
+            dates: safeDates,
+            hoursPerDay: safeDailyHours,
+            subjects: safeSubjects,
+            hoursPerSubject: safeSubjectHours
+        }
+    });
 });
 
 // ROUTE 4: CLEAR ALL STUDY DATA
@@ -399,9 +159,42 @@ app.post("/tracker/v1/dashboard/clear", (req, res) => {
 // ==========================================
 // START SERVER
 // ==========================================
+app.get("/tracker/v2/data", (req, res) => {
+    const sessions = getStudySessionsV2(req);
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    const dailyHours = {};
+    const subjectHours = {};
+
+    sessions.forEach(session => {
+        dailyHours[session.date] =
+            (dailyHours[session.date] || 0) + session.hours;
+
+        subjectHours[session.subject] =
+            (subjectHours[session.subject] || 0) + session.hours;
+    });
+
+    const dates = Object.keys(dailyHours).sort();
+    const hoursPerDay = dates.map(date => dailyHours[date]);
+
+    const subjects = Object.keys(subjectHours);
+    const hoursPerSubject = subjects.map(
+        subject => subjectHours[subject]
+    );
+
+    const totalHours = hoursPerDay.reduce(
+        (sum, val) => sum + val,
+        0
+    );
+
+    res.json({
+        sessions,
+        dates,
+        hoursPerDay,
+        subjects,
+        hoursPerSubject,
+        totalHours,
+        totalSessions: sessions.length
+    });
 });
 
 // ==========================================
@@ -476,149 +269,7 @@ function safeJSONV2(data) {
 // ==========================================
 
 app.get("/tracker/v2", (req, res) => {
-    res.send(`
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Study Tracker v2</title>
-            <style>
-                body {
-                    font-family: Arial, sans-serif;
-                    background: #f0f4fa;
-                    margin: 0;
-                    padding: 48px 20px;
-                    color: #1e293b;
-                }
-
-                .container {
-                    max-width: 520px;
-                    margin: auto;
-                    background: #ffffff;
-                    padding: 36px;
-                    border-radius: 14px;
-                    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-                }
-
-                h1 {
-                    margin-top: 0;
-                    text-align: center;
-                    color: #163a70;
-                }
-
-                .subtitle {
-                    text-align: center;
-                    color: #64748b;
-                    margin-bottom: 28px;
-                }
-
-                label {
-                    display: block;
-                    margin-top: 20px;
-                    font-weight: bold;
-                    font-size: 14px;
-                }
-
-                input {
-                    width: 100%;
-                    box-sizing: border-box;
-                    padding: 12px 14px;
-                    margin-top: 8px;
-                    border: 1px solid #cbd5e1;
-                    border-radius: 8px;
-                    font-size: 15px;
-                }
-
-                input:focus {
-                    outline: none;
-                    border-color: #163a70;
-                }
-
-                .hint {
-                    font-size: 12px;
-                    color: #64748b;
-                    margin-top: 4px;
-                }
-
-                button {
-                    width: 100%;
-                    padding: 14px;
-                    margin-top: 20px;
-                    border: none;
-                    border-radius: 8px;
-                    cursor: pointer;
-                    font-size: 16px;
-                    font-weight: bold;
-                }
-
-                .save {
-                    background: #163a70;
-                    color: #ffffff;
-                    margin-top: 28px;
-                }
-
-                .save:hover {
-                    background: #1e4d91;
-                }
-
-                .dashboard {
-                    background: #e2e8f0;
-                    color: #163a70;
-                }
-
-                .dashboard:hover {
-                    background: #cbd5e1;
-                }
-            </style>
-        </head>
-        <body>
-            <div class="container">
-                <h1>Study Tracker v2</h1>
-                <p class="subtitle">Log your college study sessions and track your progress.</p>
-
-                <form action="/tracker/v2" method="POST">
-                    <label for="date">Date</label>
-                    <input
-                        type="date"
-                        id="date"
-                        name="date"
-                        required
-                    >
-
-                    <label for="hours">Hours Studied</label>
-                    <input
-                        type="number"
-                        id="hours"
-                        name="hours"
-                        min="1"
-                        max="12"
-                        step="0.25"
-                        placeholder="Example: 3"
-                        required
-                    >
-                    <div class="hint">Enter between 1 and 12 hours.</div>
-
-                    <label for="subject">Subject</label>
-                    <input
-                        type="text"
-                        id="subject"
-                        name="subject"
-                        placeholder="Example: CIM 343"
-                        maxlength="100"
-                        required
-                    >
-
-                    <button type="submit" class="save">Save Study Session</button>
-                </form>
-
-                <form action="/tracker/v2/dashboard" method="GET">
-                    <button type="submit" class="dashboard">View Dashboard</button>
-                </form>
-            </div>
-        </body>
-        </html>
-    `);
+    res.sendFile(__dirname + "/public/main/tracker-v2.html");
 });
 
 // ==========================================
@@ -665,7 +316,7 @@ app.post("/tracker/v2", (req, res) => {
         STUDY_COOKIE_OPTIONS_V2
     );
 
-    res.redirect("/tracker/v2");
+    res.redirect("/tracker/v2/dashboard");
 });
 
 // ==========================================
@@ -704,7 +355,7 @@ app.get("/tracker/v2/dashboard", (req, res) => {
     const safeSubjects = safeJSONV2(subjects);
     const safeSubjectHours = safeJSONV2(hoursPerSubject);
 
-    res.sendFile(__dirname + "/public/tracker/v2/dashboard.html", {
+    res.sendFile(__dirname + "/public/dashboard/tracker-v2.html", {
         locals: {
             sessions: safeSessions,
             dates: safeDates,
@@ -723,4 +374,8 @@ app.get("/tracker/v2/dashboard", (req, res) => {
 app.post("/tracker/v2/dashboard/clear", (req, res) => {
     res.clearCookie(STUDY_COOKIE_V2, STUDY_COOKIE_OPTIONS_V2);
     res.redirect("/tracker/v2");
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
