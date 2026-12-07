@@ -4,11 +4,14 @@
 
 This project is a data-driven application that reflects the music that students have listened to over the past semester and categorizes them as a mood board application. Students can submit songs that they’ve listened to during a specific time period and monitor their mood level during different seasons over the past four months. The application collects these submissions and turns them into different data points under different categories - how their moods have been measured up to other users, a more detailed look at their semester in song, and their past listened to songs.
 This project not only keeps a record of the songs listened to over the past semester, but categorizes each song into a mood visualization application.
-https://soundtrack-app.onrender.com/
 
 ## Getting Started
 1. npm install
 2. node server.js
+
+OR
+
+https://soundtrack-app.onrender.com/
 
 ## Usage
 
