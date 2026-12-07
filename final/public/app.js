@@ -1,4 +1,3 @@
-// State
 let currentActivityFilter = 'All Activities';
 let currentUser = null; 
 let isPersonalVaultView = false;
