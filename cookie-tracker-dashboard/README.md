@@ -1,6 +1,8 @@
 # FocusFlow – Study Analytics & Productivity Dashboard
 
-🎥 **Video Walkthrough:** [Insert Video Link Here]
+🎥 **Video Walkthrough:** 
+https://miami.zoom.us/rec/share/5QnYi5IVXL3TJfGKEvARi7lh_HcFlVQ6D0wqrz9ei_X5IpwaxM-CwxBuA9x4iRmv.Iivy2zFWioIpwdL5?startTime=1796660384000
+Passcode: 5YC3c*%N
 
 🌐 **GitHub Repository:** https://github.com/jailyna1/CIM-343/blob/main/cookie-tracker-dashboard/README.md
 
