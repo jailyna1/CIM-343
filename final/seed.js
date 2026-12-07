@@ -1,9 +1,9 @@
 const SEED_USERS = [
-  { username: 'jailyn.mathews', password: 'password123', displayName: 'Jailyn Mathews', major: 'Software Engineering' },
-  { username: 'devon.brooks', password: 'password123', displayName: 'Devon Brooks', major: 'Audio Engineering' },
-  { username: 'sofia.reyes', password: 'password123', displayName: 'Sofia Reyes', major: 'Architecture' },
-  { username: 'liam.oconnor', password: 'password123', displayName: "Liam O'Connor", major: 'Biochemistry' },
-  { username: 'priya.patel', password: 'password123', displayName: 'Priya Patel', major: 'Economics' }
+  { username: 'jailyn.mathews', password: 'password123', displayName: 'Jailyn Mathews'},
+  { username: 'devon.brooks', password: 'password123', displayName: 'Devon Brooks'},
+  { username: 'sofia.reyes', password: 'password123', displayName: 'Sofia Reyes'},
+  { username: 'liam.oconnor', password: 'password123', displayName: "Liam O'Connor"},
+  { username: 'priya.patel', password: 'password123', displayName: 'Priya Patel'}
 ];
 
 //Fall 2026 entries

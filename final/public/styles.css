@@ -551,7 +551,7 @@ input[type="range"] {
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   padding: 0.45rem 0.95rem;
-  border-radius: 999px;
+  border-radius: 50px;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
