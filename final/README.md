@@ -1,15 +1,13 @@
 # Final Project
 
 **Video Walkthrough:** 
-https://miami.zoom.us/rec/share/5QnYi5IVXL3TJfGKEvARi7lh_HcFlVQ6D0wqrz9ei_X5IpwaxM-CwxBuA9x4iRmv.Iivy2zFWioIpwdL5?startTime=1796660384000
-Passcode: 5YC3c*%N
+https://miami.zoom.us/rec/share/orVHMvaE5c6Tc6y2w8fJkIDEwK2bhY57tXnNhbw502HZk_8RXkDbDlgOldzHuszx.2HpSSJrKJyCIBL3v?startTime=1796661502000
+Passcode: !Cg.%52R
 
 **GitHub Repository:** https://github.com/jailyna1/CIM-343/tree/main/final
 
 **Live Application:** https://soundtrack-app.onrender.com/
 
-https://miami.zoom.us/rec/share/orVHMvaE5c6Tc6y2w8fJkIDEwK2bhY57tXnNhbw502HZk_8RXkDbDlgOldzHuszx.2HpSSJrKJyCIBL3v?startTime=1796661502000
-Passcode: !Cg.%52R
 
 ## Overview
 
