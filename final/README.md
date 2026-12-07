@@ -13,13 +13,13 @@ Open the project locally or follow its application-specific instructions to view
 
 ## Project Structure
 - models
--   Track.js
--   User.js
+  - Track.js
+  - User.js
 - node_modules
 - public
--   app.js
--   index.html
--   styles.css
+  - app.js
+  - index.html
+  - styles.css
 - README.md
 - package.json
 - seed.js
