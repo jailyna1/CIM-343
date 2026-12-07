@@ -74,10 +74,6 @@
                 <h1>Study Dashboard</h1>
                 <p>Visualize your study habits and progress.</p>
 
-                ${
-                    sessions.length === 0
-                        ? `<div class="panel empty">No study sessions logged yet. Add a session to see your charts!</div>`
-                        : `
                         <div class="panel">
                             <h2>Hours Studied Per Day</h2>
                             <div class="chart-container">
@@ -97,8 +93,6 @@
                             <p>Each circle represents one study session (hover to inspect).</p>
                             <div id="p5-container"></div>
                         </div>
-                        `
-                }
 
                 <div class="panel">
                     <div class="actions">
