@@ -197,6 +197,10 @@ app.get("/tracker/v2/data", (req, res) => {
     });
 });
 
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+
 // ==========================================
 // STUDY TRACKER V2
 // ==========================================
@@ -374,8 +378,4 @@ app.get("/tracker/v2/dashboard", (req, res) => {
 app.post("/tracker/v2/dashboard/clear", (req, res) => {
     res.clearCookie(STUDY_COOKIE_V2, STUDY_COOKIE_OPTIONS_V2);
     res.redirect("/tracker/v2");
-});
-
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
 });
